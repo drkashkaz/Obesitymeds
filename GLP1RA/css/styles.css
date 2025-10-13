@@ -1,0 +1,50 @@
+/* Modern font optimized for readability */
+body { 
+    font-family: 'Inter', sans-serif; 
+}
+
+.drug-card { 
+    transition: all 0.3s ease; 
+    cursor: pointer;
+}
+
+.drug-card:hover { 
+    transform: translateY(-5px); 
+    box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1); 
+}
+
+@keyframes pulse { 
+    0%, 100% { opacity: 1; } 
+    50% { opacity: 0.7; } 
+}
+
+.pulse-animation { 
+    animation: pulse 2s ease-in-out infinite; 
+}
+
+.responsive-table th, .responsive-table td {
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
+    white-space: nowrap; /* Prevent critical columns from wrapping */
+}
+
+/* Style for the modal overlay */
+.modal-overlay {
+    background-color: rgba(0, 0, 0, 0.75);
+    transition: opacity 0.3s ease;
+}
+
+.filter-pill {
+    cursor: pointer;
+    transition: background-color 0.15s;
+}
+
+/* Ensure AI response typography is clean */
+#aiResponseArea .prose {
+    max-width: none;
+    color: #1f2937;
+}
+
+#aiResponseArea .prose strong {
+    color: #1e40af; /* Darker blue for emphasis */
+}

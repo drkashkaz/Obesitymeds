@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clinical Tools - GLP-1 RA Reference</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="bg-gray-50">
+
+<!-- NAVIGATION -->
+<nav class="sticky top-0 z-50 bg-gradient-to-r from-blue-900 via-blue-800 to-indigo-900 text-white shadow-xl">
+    <div class="max-w-7xl mx-auto px-4">
+        <div class="flex items-center justify-between h-16">
+            <div class="flex items-center gap-3 shrink-0">
+                <div class="text-2xl pulse-animation">💉</div>
+                <div>
+                    <div class="font-bold text-lg">GLP-1 RA Reference</div>
+                    <div class="text-xs opacity-80 hidden sm:block">Clinical Resource Platform</div>
+                </div>
+            </div>
+            <div class="flex items-center gap-3">
+                <input type="text" id="drugSearchInput" placeholder="Search..." class="px-3 py-1 rounded bg-blue-800 text-white text-sm w-24 sm:w-auto focus:ring-2 focus:ring-blue-300" />
+                <button class="px-4 py-1 bg-blue-700 hover:bg-blue-600 rounded text-sm transition">Sign In</button>
+            </div>
+        </div>
+        <div class="flex flex-wrap gap-4 pb-2 text-xs border-t border-blue-700 pt-2">
+            <a href="index.html" class="hover:text-blue-200">🏠 Home</a>
+            <a href="drugs.html" class="hover:text-blue-200">💊 Drugs</a>
+            <a href="clinical-tools.html" class="text-blue-200 font-semibold">🩺 Clinical Tools</a>
+            <a href="calculators.html" class="hover:text-blue-200">🧮 Calculators</a>
+            <a href="research.html" class="hover:text-blue-200">📚 Research</a>
+            <a href="patients.html" class="hover:text-blue-200">👥 Patients</a>
+        </div>
+    </div>
+</nav>
+
+<!-- PAGE HEADER -->
+<div class="bg-gradient-to-r from-green-600 to-teal-600 text-white py-8">
+    <div class="max-w-7xl mx-auto px-4">
+        <h1 class="text-4xl font-extrabold mb-2">🩺 Clinical Decision Support Tools</h1>
+        <p class="text-lg opacity-90">Evidence-based guidance for complex clinical scenarios</p>
+    </div>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="max-w-7xl mx-auto px-4 py-12">
+
+    <!-- CLINICAL SCENARIOS & DECISION SUPPORT -->
+    <section id="scenarios" class="mb-16">
+        <h2 class="text-3xl font-extrabold text-gray-900 mb-6">🩺 Clinical Decision Support: Scenario Selector</h2>
+        <p class="text-gray-600 mb-6">Filter the drug database based on patient needs and comorbidities to find the most clinically appropriate agent.</p>
+        
+        <div class="bg-white p-6 rounded-xl shadow-md border border-blue-100 space-y-6">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Filter 1: Patient Goal -->
+                <div>
+                    <h4 class="font-bold text-lg text-blue-800 mb-2">1. Primary Goal</h4>
+                    <select id="goalFilter" class="w-full p-2 border rounded-lg focus:ring-blue-500 text-sm">
+                        <option value="all">Any Goal</option>
+                        <option value="max_weight">Maximum Weight Loss</option>
+                        <option value="max_a1c">Maximum A1C Reduction</option>
+                        <option value="cv_protection">Cardiovascular Protection</option>
+                        <option value="ease_of_use">Ease of Use (Weekly Injection)</option>
+                    </select>
+                </div>
+                
+                <!-- Filter 2: Comorbidities -->
+                <div>
+                    <h4 class="font-bold text-lg text-blue-800 mb-2">2. Key Comorbidity</h4>
+                    <select id="comorbidityFilter" class="w-full p-2 border rounded-lg focus:ring-blue-500 text-sm">
+                        <option value="all">No Major Comorbidity</option>
+                        <option value="high_cv_risk">Established CV Disease / High Risk</option>
+                        <option value="renal_impairment">Renal Impairment (Mild/Moderate)</option>
+                        <option value="hepatic_impairment">Hepatic Impairment</option>
+                    </select>
+                </div>
+                
+                <!-- Filter 3: Tolerance -->
+                <div>
+                    <h4 class="font-bold text-lg text-blue-800 mb-2">3. GI Tolerance</h4>
+                    <select id="toleranceFilter" class="w-full p-2 border rounded-lg focus:ring-blue-500 text-sm">
+                        <option value="all">Average Tolerance</option>
+                        <option value="low_intolerance">Known GI Intolerance / Low Tolerance</option>
+                        <option value="high_tolerance">High Tolerance / Max Dose Priority</option>
+                    </select>
+                </div>
+            </div>
+
+            <div id="scenarioResults" class="border-t pt-4">
+                <h4 class="text-xl font-bold text-gray-900 mb-2">Recommended Agents:</h4>
+                <div id="filteredScenarioCards" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mt-4">
+                    <p class="text-gray-600 text-sm col-span-full">Select a combination of criteria above to see the best-suited medications.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SIDE EFFECT COMPARATOR -->
+    <section id="side-effect-compare" class="mb-16">
+        <h2 class="text-3xl font-extrabold text-gray-900 mb-6">⛑️ Side Effect Comparison & Management Tool</h2>
+        <p class="text-gray-600 mb-4">Compare GI side effect profiles and high-yield management strategies between two agents.</p>
+        
+        <div class="bg-white p-6 rounded-xl shadow-lg border border-red-100 space-y-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <select id="drugCompare1" class="p-3 border rounded-lg focus:ring-red-500 focus:border-red-500">
+                    <option value="">Select Drug A</option>
+                    <!-- Populated by JS -->
+                </select>
+                <select id="drugCompare2" class="p-3 border rounded-lg focus:ring-red-500 focus:border-red-500">
+                    <option value="">Select Drug B</option>
+                    <!-- Populated by JS -->
+                </select>
+            </div>
+            
+            <button onclick="compareSideEffects()" class="w-full px-6 py-3 bg-red-600 text-white rounded-lg font-semibold hover:bg-red-700 transition">Compare Side Effects</button>
+
+            <div id="sideEffectCompareResults" class="mt-4 border border-dashed rounded-lg bg-red-50 text-gray-800 min-h-[150px] p-4 hidden">
+                <!-- Comparison results generated here -->
+            </div>
+        </div>
+    </section>
+    
+    <!-- HIGH-RISK POPULATION GUIDANCE -->
+    <section id="high-risk-guidance" class="mb-16">
+        <h2 class="text-3xl font-extrabold text-gray-900 mb-6">🛑 High-Risk Population Guidance</h2>
+        <p class="text-gray-600 mb-4">Specific advice and cautions for complex or high-risk patient subgroups.</p>
+        
+        <div class="bg-white p-6 rounded-xl shadow-md border border-gray-200">
+            <select id="highRiskFilter" onchange="filterHighRiskGuidance()" class="w-full p-3 border rounded-lg focus:ring-blue-500 text-sm mb-4">
+                <option value="all">View All High-Risk Populations</option>
+                <option value="gi_risk">History of Severe GERD/IBD/Gastroparesis</option>
+                <option value="post_bariatric">Post-Bariatric Surgery Patients</option>
+                <option value="thyroid_risk">Thyroid Nodule/Cancer History</option>
+                <option value="pre_pregnancy">Pre-Conception/Pregnancy</option>
+            </select>
+
+            <div id="highRiskGuidanceContainer" class="space-y-4">
+                <!-- Guidance injected here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ADMINISTRATION ADVICE -->
+    <section id="administration" class="mb-16">
+        <h2 class="text-3xl font-extrabold text-gray-900 mb-6">💉 Administration & Storage Advice</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div class="bg-white p-5 rounded-xl shadow-md border border-gray-100">
+                <div class="text-3xl mb-2 text-blue-600">🌡️</div>
+                <h3 class="font-bold text-lg mb-1">Storage</h3>
+                <p class="text-sm text-gray-700"><strong>Unused pens</strong> must be stored in the refrigerator (2°C to 8°C). Do not freeze. <strong>In-use pens</strong> can be kept at room temperature or refrigerated (check specific drug guidance).</p>
+            </div>
+            <div class="bg-white p-5 rounded-xl shadow-md border border-gray-100">
+                <div class="text-3xl mb-2 text-blue-600">📍</div>
+                <h3 class="font-bold text-lg mb-1">Injection Sites</h3>
+                <p class="text-sm text-gray-700">Recommended sites are the <strong>abdomen</strong>, <strong>thigh</strong>, or <strong>upper arm</strong>. Rotate sites with each injection to prevent lipodystrophy. Never inject into the muscle or vein.</p>
+            </div>
+            <div class="bg-white p-5 rounded-xl shadow-md border border-gray-100">
+                <div class="text-3xl mb-2 text-blue-600">⌚</div>
+                <h3 class="font-bold text-lg mb-1">Timing</h3>
+                <p class="text-sm text-gray-700">Weekly injections (Semaglutide, Tirzepatide, Dulaglutide) can be administered <strong>any time of day</strong>, with or without meals. Choose the same day each week for consistency.</p>
+            </div>
+            <div class="bg-white p-5 rounded-xl shadow-md border border-gray-100">
+                <div class="text-3xl mb-2 text-blue-600">❌</div>
+                <h3 class="font-bold text-lg mb-1">Missed Doses</h3>
+                <p class="text-sm text-gray-700">If a weekly dose is missed, administer it <strong>within 5 days</strong> of the missed dose. If more time has passed, skip the dose and resume on the next scheduled day.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SAFETY DATABASE -->
+    <section id="safety" class="mb-16">
+        <h2 class="text-3xl font-extrabold mb-4">⚠️ Safety & Adverse Events Database</h2>
+        <p class="text-gray-600 mb-6">Key side effects and clinical guidance for detailed management (details in drug profiles).</p>
+        <div class="bg-white border rounded-xl p-4 shadow-md">
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-6">
+                <div class="text-center p-3 bg-yellow-50 border border-yellow-200 rounded-xl">
+                    <div class="text-2xl font-bold text-yellow-800">12-18%</div>
+                    <div class="text-xs text-gray-600">Nausea (Titrate Slow)</div>
+                </div>
+                <div class="text-center p-3 bg-yellow-50 border border-yellow-200 rounded-xl">
+                    <div class="text-2xl font-bold text-yellow-800">8-12%</div>
+                    <div class="text-xs text-gray-600">Diarrhea (Hydrate/Fiber)</div>
+                </div>
+                <div class="text-center p-3 bg-orange-50 border border-orange-200 rounded-xl">
+                    <div class="text-2xl font-bold text-orange-800">0.1-0.3%</div>
+                    <div class="text-xs text-gray-600">Pancreatitis (D/C if sx)</div>
+                </div>
+                <div class="text-center p-3 bg-red-50 border border-red-200 rounded-xl">
+                    <div class="text-2xl font-bold text-red-800">Contra.</div>
+                    <div class="text-xs text-gray-600">Thyroid C-cell (Boxed)</div>
+                </div>
+            </div>
+
+            <div class="space-y-3">
+                <div class="p-3 bg-red-50 border border-red-200 rounded-xl">
+                    <div class="flex gap-2 items-start">
+                        <span class="text-red-600 text-lg font-bold">⚠️</span>
+                        <div>
+                            <h5 class="font-bold text-sm">Black Box Warning: Thyroid C-Cell Tumors</h5>
+                            <p class="text-xs text-gray-700">Contraindicated in patients with personal or family history of medullary thyroid carcinoma or MEN 2</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="p-3 bg-yellow-50 border border-yellow-200 rounded-xl">
+                    <div class="flex gap-2 items-start">
+                        <span class="text-yellow-600 text-lg font-bold">⚠️</span>
+                        <div>
+                            <h5 class="font-bold text-sm">Acute Pancreatitis Risk</h5>
+                            <p class="text-xs text-gray-700">Increased risk observed; discontinue if pancreatitis suspected. Counsel patients on abdominal pain and vomiting.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <a href="drugs.html" class="block w-full mt-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 font-semibold transition text-center">View Complete Safety Profile & Drug Details</a>
+        </div>
+    </section>
+
+</div>
+
+<!-- DRUG PROFILE MODAL (needed for scenario cards) -->
+<div id="drugModal" class="fixed inset-0 z-[100] hidden items-center justify-center p-4 modal-overlay">
+    <div class="bg-white rounded-xl shadow-2xl w-full max-w-4xl max-h-[95vh] overflow-y-auto transform transition-all duration-300 scale-95 opacity-0" id="modalContent">
+        <div class="p-6 sm:p-8">
+            <div class="flex justify-between items-start mb-6 border-b pb-3">
+                <h2 id="modalTitle" class="text-3xl font-extrabold text-gray-900">Drug Full Profile</h2>
+                <button onclick="closeModal()" class="text-gray-500 hover:text-gray-900 transition">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+            
+            <p id="modalBrand" class="text-xl font-medium text-gray-700 mb-1"></p>
+            <p id="modalManufacturer" class="text-sm text-gray-500 mb-4"></p>
+
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm font-medium mb-6">
+                <div class="bg-blue-50 p-3 rounded-lg border border-blue-200">
+                    <div class="text-xs text-blue-700 uppercase">Primary Indication(s)</div>
+                    <p id="modalIndications" class="font-bold text-blue-900"></p>
+                </div>
+                <div class="bg-blue-50 p-3 rounded-lg border border-blue-200">
+                    <div class="text-xs text-blue-700 uppercase">Agonist Type</div>
+                    <p id="modalAgonist" class="font-bold text-blue-900"></p>
+                </div>
+                <div class="bg-blue-50 p-3 rounded-lg border border-blue-200">
+                    <div class="text-xs text-blue-700 uppercase">Weight Loss Potential</div>
+                    <p id="modalWeightLoss" class="font-bold text-green-600"></p>
+                </div>
+                <div class="bg-blue-50 p-3 rounded-lg border border-blue-200">
+                    <div class="text-xs text-blue-700 uppercase">CV Outcome Data</div>
+                    <p id="modalCVBenefit" class="font-bold text-red-600"></p>
+                </div>
+            </div>
+
+            <div id="modalBBWContainer" class="p-3 bg-red-50 border border-red-200 rounded-xl mb-6 hidden">
+                <h3 class="font-bold text-red-700 text-lg mb-1">Black Box Warning</h3>
+                <p id="modalBBWDetail" class="text-sm text-gray-700"></p>
+            </div>
+
+            <h3 class="text-2xl font-bold mb-3 border-b pb-2">Pharmacological Overview</h3>
+            <div id="modalProfile" class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm mb-8"></div>
+
+            <h3 class="text-2xl font-bold mb-3 border-b pb-2 text-red-700">Absolute Contraindications</h3>
+            <div id="modalContraindications" class="space-y-2 text-sm mb-8"></div>
+
+            <h3 class="text-2xl font-bold mb-3 border-b pb-2">Drug Interaction Guidance</h3>
+            <p id="modalDDIAdvice" class="text-gray-700 leading-relaxed mb-8"></p>
+
+            <h3 class="text-2xl font-bold mb-3 border-b pb-2">Administration Guidance</h3>
+            <p id="modalAdminAdvice" class="text-gray-700 leading-relaxed mb-8"></p>
+
+            <h3 class="text-2xl font-bold mb-3 border-b pb-2">Detailed Side Effect Management</h3>
+            <div id="modalSideEffects" class="space-y-4 mb-8"></div>
+            
+            <h3 class="text-2xl font-bold mb-3 border-b pb-2">Patient Support & Cost</h3>
+            <div id="modalSupport" class="space-y-2 text-sm"></div>
+
+            <h3 class="text-2xl font-bold mb-3 border-b pb-2 mt-8">Key Clinical Trials</h3>
+            <div id="modalTrials" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+
+            <button onclick="closeModal()" class="w-full py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 font-semibold mt-6">Close Profile</button>
+        </div>
+    </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="bg-gray-900 text-gray-300 py-10 mt-12">
+    <div class="max-w-7xl mx-auto px-4">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mb-8">
+            <div>
+                <h5 class="font-bold text-white mb-3 text-lg">Drug Database</h5>
+                <ul class="space-y-2 text-sm">
+                    <li><a href="drugs.html" class="hover:text-blue-400 transition">Approved Medications</a></li>
+                    <li><a href="drugs.html#compare" class="hover:text-blue-400 transition">Compare Drugs</a></li>
+                    <li><a href="drugs.html#moa" class="hover:text-blue-400 transition">Mechanism of Action</a></li>
+                </ul>
+            </div>
+            <div>
+                <h5 class="font-bold text-white mb-3 text-lg">Clinical Practice</h5>
+                <ul class="space-y-2 text-sm">
+                    <li><a href="clinical-tools.html" class="hover:text-blue-400 transition">Clinical Scenarios</a></li>
+                    <li><a href="clinical-tools.html#safety" class="hover:text-blue-400 transition">Safety Database</a></li>
+                    <li><a href="calculators.html" class="hover:text-blue-400 transition">Calculators</a></li>
+                </ul>
+            </div>
+            <div>
+                <h5 class="font-bold text-white mb-3 text-lg">Research</h5>
+                <ul class="space-y-2 text-sm">
+                    <li><a href="research.html" class="hover:text-blue-400 transition">Clinical Trials</a></li>
+                    <li><a href="research.html#ai-consult" class="hover:text-blue-400 transition">AI Consultant</a></li>
+                </ul>
+            </div>
+            <div>
+                <h5 class="font-bold text-white mb-3 text-lg">About</h5>
+                <ul class="space-y-2 text-sm">
+                    <li><a href="#" class="hover:text-blue-400 transition">Contact Us</a></li>
+                    <li><a href="#" class="hover:text-blue-400 transition">Subscribe</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="border-t border-gray-700 pt-6 text-center text-sm">
+            <p>© 2025 GLP-1 RA Reference Platform. All Rights Reserved.</p>
+            <p class="text-xs mt-2 opacity-70">This platform provides evidence-based medical information for educational purposes.</p>
+        </div>
+    </div>
+</footer>
+
+<script src="js/shared.js"></script>
+</body>
+</html>

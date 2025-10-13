@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Resources - GLP-1 RA Reference</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="bg-gray-50">
+
+<!-- NAVIGATION -->
+<nav class="sticky top-0 z-50 bg-gradient-to-r from-blue-900 via-blue-800 to-indigo-900 text-white shadow-xl">
+    <div class="max-w-7xl mx-auto px-4">
+        <div class="flex items-center justify-between h-16">
+            <div class="flex items-center gap-3 shrink-0">
+                <div class="text-2xl pulse-animation">💉</div>
+                <div>
+                    <div class="font-bold text-lg">GLP-1 RA Reference</div>
+                    <div class="text-xs opacity-80 hidden sm:block">Clinical Resource Platform</div>
+                </div>
+            </div>
+            <div class="flex items-center gap-3">
+                <input type="text" id="drugSearchInput" placeholder="Search..." class="px-3 py-1 rounded bg-blue-800 text-white text-sm w-24 sm:w-auto focus:ring-2 focus:ring-blue-300" />
+                <button class="px-4 py-1 bg-blue-700 hover:bg-blue-600 rounded text-sm transition">Sign In</button>
+            </div>
+        </div>
+        <div class="flex flex-wrap gap-4 pb-2 text-xs border-t border-blue-700 pt-2">
+            <a href="index.html" class="hover:text-blue-200">🏠 Home</a>
+            <a href="drugs.html" class="hover:text-blue-200">💊 Drugs</a>
+            <a href="clinical-tools.html" class="hover:text-blue-200">🩺 Clinical Tools</a>
+            <a href="calculators.html" class="hover:text-blue-200">🧮 Calculators</a>
+            <a href="research.html" class="hover:text-blue-200">📚 Research</a>
+            <a href="patients.html" class="text-blue-200 font-semibold">👥 Patients</a>
+        </div>
+    </div>
+</nav>
+
+<!-- PAGE HEADER -->
+<div class="bg-gradient-to-r from-pink-600 to-rose-600 text-white py-8">
+    <div class="max-w-7xl mx-auto px-4">
+        <h1 class="text-4xl font-extrabold mb-2">👥 Patient & Caregiver Center</h1>
+        <p class="text-lg opacity-90">Clear, helpful resources to support your treatment journey</p>
+    </div>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="max-w-7xl mx-auto px-4 py-12">
+
+    <!-- PATIENT EDUCATION CARDS -->
+    <section id="patients" class="mb-16">
+        <h2 class="text-3xl font-extrabold text-gray-900 mb-6">📚 Patient Education Resources</h2>
+        <p class="text-gray-600 mb-6">Clear, non-technical resources to support patients on their treatment journey.</p>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            
+            <!-- Guide 1: Understanding Your Medication -->
+            <div class="bg-gradient-to-br from-blue-50 to-blue-100 border border-blue-200 rounded-xl p-5 shadow-md">
+                <div class="text-4xl mb-2">💡</div>
+                <h3 class="font-bold text-xl text-blue-900 mb-2">Understanding GLP-1 RAs</h3>
+                <p class="text-sm text-gray-700 mb-3">Simple explanation of how the medication works to control blood sugar and manage weight, focusing on satiety and digestion.</p>
+                <button onclick="alert('This link directs to a patient guide on medication basics.')" class="text-blue-600 font-semibold text-sm hover:text-blue-800">Read the Guide →</button>
+            </div>
+
+            <!-- Guide 2: Practical Side Effect Management -->
+            <div class="bg-gradient-to-br from-red-50 to-red-100 border border-red-200 rounded-xl p-5 shadow-md">
+                <div class="text-4xl mb-2">🍎</div>
+                <h3 class="font-bold text-xl text-red-900 mb-2">Nausea & Diet Tips</h3>
+                <p class="text-sm text-gray-700 mb-3">Practical, high-yield dietary adjustments: small portions, bland foods, avoiding greasy meals, and timing water intake.</p>
+                <a href="#diet-tips" class="text-red-600 font-semibold text-sm hover:text-red-800">Get Diet Tips →</a>
+            </div>
+
+            <!-- Guide 3: Financial & Support Programs -->
+            <div class="bg-gradient-to-br from-yellow-50 to-yellow-100 border border-yellow-200 rounded-xl p-5 shadow-md">
+                <div class="text-4xl mb-2">💳</div>
+                <h3 class="font-bold text-xl text-yellow-900 mb-2">Co-Pay & Savings Programs</h3>
+                <p class="text-sm text-gray-700 mb-3">Guide to understanding insurance coverage, deductibles, and finding manufacturer savings cards or patient assistance programs.</p>
+                <a href="calculators.html#cost-access" class="text-yellow-700 font-semibold text-sm hover:text-yellow-900">Explore Financial Help →</a>
+            </div>
+
+            <!-- Guide 4: Injection Confidence -->
+            <div class="bg-gradient-to-br from-green-50 to-green-100 border border-green-200 rounded-xl p-5 shadow-md">
+                <div class="text-4xl mb-2">📌</div>
+                <h3 class="font-bold text-xl text-green-900 mb-2">Step-by-Step Injection Guide</h3>
+                <p class="text-sm text-gray-700 mb-3">Animated guides and clear instructions on preparing the pen, choosing a site, and safe disposal.</p>
+                <a href="#injection-guide" class="text-green-600 font-semibold text-sm hover:text-green-800">View Techniques →</a>
+            </div>
+
+            <!-- Guide 5: Lifestyle and Expectations -->
+            <div class="bg-gradient-to-br from-purple-50 to-purple-100 border border-purple-200 rounded-xl p-5 shadow-md">
+                <div class="text-4xl mb-2">📈</div>
+                <h3 class="font-bold text-xl text-purple-900 mb-2">Realistic Results & Goals</h3>
+                <p class="text-sm text-gray-700 mb-3">What to expect month-by-month for weight loss and blood sugar changes, emphasizing that results vary.</p>
+                <a href="calculators.html#weight-tracker" class="text-purple-600 font-semibold text-sm hover:text-purple-800">Set Expectations →</a>
+            </div>
+
+            <!-- Guide 6: FAQs for New Users -->
+            <div class="bg-gradient-to-br from-indigo-50 to-indigo-100 border border-indigo-200 rounded-xl p-5 shadow-md">
+                <div class="text-4xl mb-2">❓</div>
+                <h3 class="font-bold text-xl text-indigo-900 mb-2">Top 10 Patient FAQs</h3>
+                <p class="text-sm text-gray-700 mb-3">Answers to common questions about missed doses, travel, driving, and mixing medications.</p>
+                <a href="#faqs" class="text-indigo-600 font-semibold text-sm hover:text-indigo-800">Read FAQs →</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- DIET TIPS SECTION -->
+    <section id="diet-tips" class="mb-16">
+        <h2 class="text-3xl font-extrabold text-gray-900 mb-6">🍎 Managing Nausea: Practical Diet Tips</h2>
+        <div class="bg-white p-6 rounded-xl shadow-md border border-red-100">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                
+                <!-- DO's -->
+                <div>
+                    <h3 class="text-xl font-bold text-green-700 mb-4 flex items-center gap-2">
+                        <span class="text-2xl">✅</span> DO These Things
+                    </h3>
+                    <ul class="space-y-3 text-sm">
+                        <li class="flex items-start gap-2">
+                            <span class="text-green-600 font-bold flex-shrink-0">•</span>
+                            <span><strong>Eat smaller, more frequent meals</strong> - Aim for 5-6 small meals instead of 3 large ones</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-green-600 font-bold flex-shrink-0">•</span>
+                            <span><strong>Choose bland, low-fat foods</strong> - Plain rice, toast, crackers, bananas, applesauce</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-green-600 font-bold flex-shrink-0">•</span>
+                            <span><strong>Eat slowly and chew thoroughly</strong> - Take 20-30 minutes per meal</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-green-600 font-bold flex-shrink-0">•</span>
+                            <span><strong>Stay hydrated</strong> - Sip water throughout the day, not just with meals</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-green-600 font-bold flex-shrink-0">•</span>
+                            <span><strong>Try ginger tea</strong> - Natural anti-nausea remedy</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-green-600 font-bold flex-shrink-0">•</span>
+                            <span><strong>Stop eating when 80% full</strong> - Don't wait until you feel stuffed</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- DON'Ts -->
+                <div>
+                    <h3 class="text-xl font-bold text-red-700 mb-4 flex items-center gap-2">
+                        <span class="text-2xl">❌</span> AVOID These Things
+                    </h3>
+                    <ul class="space-y-3 text-sm">
+                        <li class="flex items-start gap-2">
+                            <span class="text-red-600 font-bold flex-shrink-0">•</span>
+                            <span><strong>Greasy, fried, or fatty foods</strong> - These worsen nausea and slow digestion</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-red-600 font-bold flex-shrink-0">•</span>
+                            <span><strong>Very spicy foods</strong> - Can irritate your stomach</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-red-600 font-bold flex-shrink-0">•</span>
+                            <span><strong>Large portions</strong> - Your stomach capacity may be reduced</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-red-600 font-bold flex-shrink-0">•</span>
+                            <span><strong>Carbonated drinks</strong> - Can cause bloating and discomfort</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-red-600 font-bold flex-shrink-0">•</span>
+                            <span><strong>Lying down right after eating</strong> - Wait at least 2 hours</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-red-600 font-bold flex-shrink-0">•</span>
+                            <span><strong>Skipping meals</strong> - This can make nausea worse</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="mt-6 p-4 bg-blue-50 border border-blue-200 rounded-lg">
+                <p class="text-sm text-gray-700"><strong>💡 Pro Tip:</strong> Nausea usually improves after the first few weeks as your body adjusts. If it's severe or doesn't improve, talk to your doctor about adjusting your dose or trying a different medication.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- INJECTION GUIDE -->
+    <section id="injection-guide" class="mb-16">
+        <h2 class="text-3xl font-extrabold text-gray-900 mb-6">📌 Step-by-Step Injection Guide</h2>
+        <div class="bg-white p-6 rounded-xl shadow-md border border-green-100">
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+                <!-- Step 1 -->
+                <div class="bg-green-50 border border-green-200 rounded-lg p-4">
+                    <div class="text-3xl mb-2 text-green-600 font-bold">1️⃣</div>
+                    <h3 class="font-bold text-lg mb-2">Prepare the Pen</h3>
+                    <ul class="text-sm text-gray-700 space-y-1">
+                        <li>• Wash your hands</li>
+                        <li>• Check the medication (clear, not cloudy)</li>
+                        <li>• Attach a new needle</li>
+                        <li>• Prime the pen (remove air bubbles)</li>
+                    </ul>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="bg-green-50 border border-green-200 rounded-lg p-4">
+                    <div class="text-3xl mb-2 text-green-600 font-bold">2️⃣</div>
+                    <h3 class="font-bold text-lg mb-2">Choose Your Site</h3>
+                    <ul class="text-sm text-gray-700 space-y-1">
+                        <li>• <strong>Stomach</strong> (2 inches from belly button)</li>
+                        <li>• <strong>Thigh</strong> (front/side, upper leg)</li>
+                        <li>• <strong>Upper arm</strong> (back of arm)</li>
+                        <li>• Rotate sites each time!</li>
+                    </ul>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="bg-green-50 border border-green-200 rounded-lg p-4">
+                    <div class="text-3xl mb-2 text-green-600 font-bold">3️⃣</div>
+                    <h3 class="font-bold text-lg mb-2">Inject & Dispose</h3>
+                    <ul class="text-sm text-gray-700 space-y-1">
+                        <li>• Pinch skin gently</li>
+                        <li>• Insert needle at 90° angle</li>
+                        <li>• Press button, count to 6</li>
+                        <li>• Dispose in sharps container</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="bg-yellow-50 border border-yellow-200 rounded-lg p-4">
+                <h4 class="font-bold text-yellow-900 mb-2">⚠️ Important Safety Tips:</h4>
+                <ul class="text-sm text-gray-700 space-y-1">
+                    <li>• Use a new needle every time (never reuse!)</li>
+                    <li>• Don't inject into muscles, veins, or moles</li>
+                    <li>• Rotate injection sites to prevent lumps</li>
+                    <li>• Store unused pens in the refrigerator</li>
+                    <li>• In-use pens can stay at room temperature (check your specific medication)</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- PATIENT FAQs -->
+    <section id="faqs" class="mb-16">
+        <h2 class="text-3xl font-extrabold text-gray-900 mb-6">❓ Top 10 Patient FAQs</h2>
+        <div class="space-y-4">
+            
+            <!-- FAQ 1 -->
+            <div class="bg-white border rounded-xl p-5 shadow-md">
+                <h3 class="font-bold text-lg text-gray-900 mb-2">Q1: What do I do if I miss a dose?</h3>
+                <p class="text-sm text-gray-700">For <strong>weekly injections</strong>: If you remember within 5 days, take it as soon as you remember. If more than 5 days have passed, skip it and take your next dose on the regular day. For <strong>daily injections</strong>: Take it as soon as you remember on the same day. If it's the next day, skip the missed dose.</p>
+            </div>
+
+            <!-- FAQ 2 -->
+            <div class="bg-white border rounded-xl p-5 shadow-md">
+                <h3 class="font-bold text-lg text-gray-900 mb-2">Q2: Can I drink alcohol while on this medication?</h3>
+                <p class="text-sm text-gray-700">Moderate alcohol is generally OK, but be cautious. Alcohol can increase the risk of low blood sugar (especially if you take insulin or sulfonylureas) and may worsen nausea. Limit to 1-2 drinks and always eat food with alcohol.</p>
+            </div>
+
+            <!-- FAQ 3 -->
+            <div class="bg-white border rounded-xl p-5 shadow-md">
+                <h3 class="font-bold text-lg text-gray-900 mb-2">Q3: How long does it take to see weight loss results?</h3>
+                <p class="text-sm text-gray-700">Most people start seeing weight loss in the first 4-8 weeks, but significant results typically take 3-6 months. Remember: everyone's body responds differently. Combine medication with healthy eating and exercise for best results.</p>
+            </div>
+
+            <!-- FAQ 4 -->
+            <div class="bg-white border rounded-xl p-5 shadow-md">
+                <h3 class="font-bold text-lg text-gray-900 mb-2">Q4: Can I travel with my medication?</h3>
+                <p class="text-sm text-gray-700">Yes! Tips for travel: Keep medication in carry-on luggage (not checked bags), bring your prescription, use a cooling case for long trips, and if flying across time zones, try to keep your injection day consistent.</p>
+            </div>
+
+            <!-- FAQ 5 -->
+            <div class="bg-white border rounded-xl p-5 shadow-md">
+                <h3 class="font-bold text-lg text-gray-900 mb-2">Q5: Will I gain the weight back if I stop?</h3>
+                <p class="text-sm text-gray-700">It's possible to regain weight after stopping, which is why these medications are often considered long-term treatments. Work with your doctor on a maintenance plan that includes lifestyle changes to help maintain your weight loss.</p>
+            </div>
+
+            <!-- FAQ 6 -->
+            <div class="bg-white border rounded-xl p-5 shadow-md">
+                <h3 class="font-bold text-lg text-gray-900 mb-2">Q6: Can I take other medications with this?</h3>
+                <p class="text-sm text-gray-700">Most medications are safe to take together, BUT timing matters. Take other oral medications <strong>1 hour before</strong> your injection. Always tell your doctor and pharmacist about ALL medications, supplements, and vitamins you take.</p>
+            </div>
+
+            <!-- FAQ 7 -->
+            <div class="bg-white border rounded-xl p-5 shadow-md">
+                <h3 class="font-bold text-lg text-gray-900 mb-2">Q7: Is it safe to exercise while on this medication?</h3>
+                <p class="text-sm text-gray-700">Yes! Exercise is encouraged and helps improve results. Start slowly if you're new to exercise. Watch for signs of low blood sugar (dizziness, shakiness) especially if you take insulin or certain diabetes medications.</p>
+            </div>
+
+            <!-- FAQ 8 -->
+            <div class="bg-white border rounded-xl p-5 shadow-md">
+                <h3 class="font-bold text-lg text-gray-900 mb-2">Q8: Why am I constipated? What can I do?</h3>
+                <p class="text-sm text-gray-700">Constipation is common because the medication slows digestion. Help: Drink plenty of water (8+ glasses/day), eat high-fiber foods (fruits, vegetables, whole grains), exercise regularly, and consider a fiber supplement or stool softener (ask your pharmacist).</p>
+            </div>
+
+            <!-- FAQ 9 -->
+            <div class="bg-white border rounded-xl p-5 shadow-md">
+                <h3 class="font-bold text-lg text-gray-900 mb-2">Q9: Can I get pregnant while on this medication?</h3>
+                <p class="text-sm text-gray-700"><strong>No!</strong> Stop the medication <strong>2 months before</strong> trying to conceive. These medications are not safe during pregnancy. Use reliable birth control while taking this medication. If you become pregnant, stop immediately and call your doctor.</p>
+            </div>
+
+            <!-- FAQ 10 -->
+            <div class="bg-white border rounded-xl p-5 shadow-md">
+                <h3 class="font-bold text-lg text-gray-900 mb-2">Q10: When should I call my doctor immediately?</h3>
+                <p class="text-sm text-gray-700"><strong>Call right away if you have:</strong> Severe stomach pain that won't go away, severe nausea/vomiting (can't keep liquids down), signs of allergic reaction (rash, swelling, trouble breathing), changes in vision, lump in your neck, or signs of pancreatitis (severe upper stomach pain radiating to your back).</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SUPPORT RESOURCES -->
+    <section id="support" class="mb-16">
+        <h2 class="text-3xl font-extrabold text-gray-900 mb-6">🤝 Additional Support Resources</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            
+            <div class="bg-gradient-to-br from-blue-50 to-blue-100 border border-blue-200 rounded-xl p-5">
+                <h3 class="font-bold text-xl text-blue-900 mb-2">📞 Manufacturer Support Lines</h3>
+                <ul class="text-sm text-gray-700 space-y-2">
+                    <li>• <strong>Novo Nordisk (Ozempic/Wegovy):</strong> NovoCare® Program</li>
+                    <li>• <strong>Eli Lilly (Mounjaro/Zepbound):</strong> Lilly Answers Center</li>
+                    <li>• <strong>All manufacturers</strong> offer co-pay cards and patient assistance</li>
+                </ul>
+            </div>
+
+            <div class="bg-gradient-to-br from-purple-50 to-purple-100 border border-purple-200 rounded-xl p-5">
+                <h3 class="font-bold text-xl text-purple-900 mb-2">💬 Online Communities</h3>
+                <p class="text-sm text-gray-700 mb-2">Connect with others on the same journey:</p>
+                <ul class="text-sm text-gray-700 space-y-1">
+                    <li>• Share experiences and tips</li>
+                    <li>• Get support during challenges</li>
+                    <li>• Celebrate your victories!</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+</div>
+
+<!-- FOOTER -->
+<footer class="bg-gray-900 text-gray-300 py-10 mt-12">
+    <div class="max-w-7xl mx-auto px-4">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mb-8">
+            <div>
+                <h5 class="font-bold text-white mb-3 text-lg">Drug Database</h5>
+                <ul class="space-y-2 text-sm">
+                    <li><a href="drugs.html" class="hover:text-blue-400 transition">Approved Medications</a></li>
+                    <li><a href="drugs.html#compare" class="hover:text-blue-400 transition">Compare Drugs</a></li>
+                    <li><a href="drugs.html#moa" class="hover:text-blue-400 transition">Mechanism of Action</a></li>
+                </ul>
+            </div>
+            <div>
+                <h5 class="font-bold text-white mb-3 text-lg">Clinical Practice</h5>
+                <ul class="space-y-2 text-sm">
+                    <li><a href="clinical-tools.html" class="hover:text-blue-400 transition">Clinical Scenarios</a></li>
+                    <li><a href="clinical-tools.html#safety" class="hover:text-blue-400 transition">Safety Database</a></li>
+                    <li><a href="calculators.html" class="hover:text-blue-400 transition">Calculators</a></li>
+                </ul>
+            </div>
+            <div>
+                <h5 class="font-bold text-white mb-3 text-lg">Research</h5>
+                <ul class="space-y-2 text-sm">
+                    <li><a href="research.html" class="hover:text-blue-400 transition">Clinical Trials</a></li>
+                    <li><a href="research.html#ai-consult" class="hover:text-blue-400 transition">AI Consultant</a></li>
+                </ul>
+            </div>
+            <div>
+                <h5 class="font-bold text-white mb-3 text-lg">About</h5>
+                <ul class="space-y-2 text-sm">
+                    <li><a href="#" class="hover:text-blue-400 transition">Contact Us</a></li>
+                    <li><a href="#" class="hover:text-blue-400 transition">Subscribe</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="border-t border-gray-700 pt-6 text-center text-sm">
+            <p>© 2025 GLP-1 RA Reference Platform. All Rights Reserved.</p>
+            <p class="text-xs mt-2 opacity-70">This platform provides evidence-based medical information for educational purposes.</p>
+        </div>
+    </div>
+</footer>
+
+<script src="js/shared.js"></script>
+</body>
+</html>
